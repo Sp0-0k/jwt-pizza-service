@@ -116,6 +116,9 @@ jobs:
           DB_USERNAME: ${{ secrets.DB_USERNAME }}
           DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
           DB_HOSTNAME: ${{ secrets.DB_HOSTNAME }}
+          DEFAULT_ADMIN_NAME: ${{ secrets.DEFAULT_ADMIN_NAME }}
+          DEFAULT_ADMIN_EMAIL: ${{ secrets.DEFAULT_ADMIN_EMAIL }}
+          DEFAULT_ADMIN_PASSWORD: ${{ secrets.DEFAULT_ADMIN_PASSWORD }}
           FACTORY_API_KEY: ${{ secrets.FACTORY_API_KEY }}
           METRICS_ENDPOINT_URL: ${{ secrets.METRICS_ENDPOINT_URL }}
           METRICS_ACCOUNT_ID: ${{ secrets.METRICS_ACCOUNT_ID }}
@@ -127,6 +130,7 @@ jobs:
           cat > config.js <<EOF
           module.exports = {
             jwtSecret: '${JWT_SECRET}',
+            defaultAdmin: { name: '${DEFAULT_ADMIN_NAME}', email: '${DEFAULT_ADMIN_EMAIL}', password: '${DEFAULT_ADMIN_PASSWORD}' },
             db: {
               connection: {
                 host: '${DB_HOSTNAME}',

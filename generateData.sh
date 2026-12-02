@@ -6,7 +6,12 @@ if [ -z "$1" ]; then
 fi
 host=$1
 
-response=$(curl -s -X PUT $host/api/auth -d '{"email":"a@jwt.com", "password":"admin"}' -H 'Content-Type: application/json')
+if [ -z "$ADMIN_EMAIL" ] || [ -z "$ADMIN_PASSWORD" ]; then
+  echo "Set ADMIN_EMAIL and ADMIN_PASSWORD environment variables to the admin's credentials"
+  exit 1
+fi
+
+response=$(curl -s -X PUT $host/api/auth -d "{\"email\":\"$ADMIN_EMAIL\", \"password\":\"$ADMIN_PASSWORD\"}" -H 'Content-Type: application/json')
 token=$(echo $response | jq -r '.token')
 
 # Add users
